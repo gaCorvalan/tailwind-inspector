@@ -1,0 +1,29 @@
+---
+description: Industry-standard code for the Tailwind Inspector Chrome extension
+alwaysApply: true
+---
+
+# Engineering
+
+Tailwind Inspector is a Manifest V3 Chrome extension: DevTools for Tailwind CSS. It inspects which utilities produced an element's styles and lets the user edit them in the browser.
+
+- Manifest V3 only. No persistent background pages, no remotely loaded code, no `eval`.
+- TypeScript with strict typing. Prefer small modules and typed public APIs over shared mutable state.
+- Name files, types, and functions for the domain (`inspectedElement`, `tailwindClass`, `utilityConflict`), not for the framework mechanism.
+- Handle failure at the boundary that can observe it. Do not swallow errors.
+- Keep user-facing UI accessible: labeled controls, keyboard access, and visible text instead of color alone.
+- Add a test when a behavior can break without one. Do not add dependencies or files the current change does not need.
+
+```ts
+// Bad
+function doStuff(el: any) {
+  try {
+    return el.className.split(" ");
+  } catch (e) {}
+}
+
+// Good
+function readClassTokens(element: Element): string[] {
+  return element.className.split(/\s+/).filter(Boolean);
+}
+```

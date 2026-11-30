@@ -1,0 +1,18 @@
+---
+description: Speak to the user in Spanish; keep code and project text in English
+alwaysApply: true
+---
+
+# Language
+
+Reply to the user in Spanish, including plans, questions, and status updates.
+
+Write code, identifiers, comments, commit messages, UI copy, docs, and error messages in English.
+
+```ts
+// Bad
+const clasesActivas = elemento.classList;
+
+// Good
+const activeClasses = element.classList;
+```
